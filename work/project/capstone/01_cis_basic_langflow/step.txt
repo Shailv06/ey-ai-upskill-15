@@ -1,0 +1,9 @@
+1) Create .env file with below 
+    LANGFLOW_AUTO_LOGIN=false
+    LANGFLOW_SUPERUSER=Shail
+    LANGFLOW_SUPERUSER_PASSWORD=S12345678
+    LANGFLOW_RESTRICT_LOCAL_FILE_ACCESS=false
+2) Run below cmd.
+    uv run langflow run --env-file .env
+
+

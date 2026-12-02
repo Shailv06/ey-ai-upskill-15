@@ -34,9 +34,7 @@ TOP_K = 5
 # ============================================================
 
 groq_path = (
-    r"E:\Lenovo Ideapad 330\company-material"
-    r"\digital-workforce-transformation"
-    r"\ai-upskill-12\key-vault\groq\api.key"
+    r"C:\Users\user\Desktop\Shailendra-AI\work\key_vault\groq\api.key"
 )
 
 with open(groq_path, "r") as f:
@@ -206,3 +204,13 @@ if __name__ == "__main__":
     print("ANSWER")
     print("==============================")
     print(result)
+
+
+
+# Prompt to generate UI
+#  Attached is a fully developed RAG pipeline. An web-application using Flask has to be developed around it.
+# Requirements:
+# Use a flask application
+# Create a modern themed landing page with proper titles and content
+# A chat should be invokable using a button/bubble
+# The chat should be a separate pop-up window

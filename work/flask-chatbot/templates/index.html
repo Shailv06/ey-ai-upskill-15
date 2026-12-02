@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="hero">
+        <nav class="nav">
+            <div class="brand">
+                <span class="brand-mark">G</span>
+                <span>Golden Assistant</span>
+            </div>
+            <span class="status"><i></i> Assistant online</span>
+        </nav>
+
+        <section class="hero-content">
+            <div class="eyebrow">AI-powered conversation</div>
+            <h1>Ideas begin with<br><em>a simple hello.</em></h1>
+            <p>Meet a thoughtful assistant ready to help you explore ideas, answer questions, and turn inspiration into action.</p>
+            <button class="open-chat-hero" id="openChatHero" type="button">Start a conversation <span>→</span></button>
+        </section>
+
+        <div class="orbit" aria-hidden="true">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="core"><span>✦</span></div>
+        </div>
+    </main>
+
+    <button class="chat-bubble" id="chatBubble" type="button" aria-label="Open chat" aria-expanded="false">
+        <span class="bubble-icon">✦</span>
+        <span class="bubble-pulse"></span>
+    </button>
+
+    <section class="chat-window" id="chatWindow" aria-label="Chat window" aria-hidden="true">
+        <header class="chat-header">
+            <div class="assistant-profile">
+                <div class="avatar">✦</div>
+                <div>
+                    <strong>Golden Assistant</strong>
+                    <span><i></i> Online</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-button" id="resetChat" type="button" title="Reset conversation" aria-label="Reset conversation">↻</button>
+                <button class="icon-button" id="closeChat" type="button" title="Close chat" aria-label="Close chat">×</button>
+            </div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant-message">
+                <div class="message-avatar">✦</div>
+                <div class="message-content">Hello! How can I help you today?</div>
+            </div>
+        </div>
+
+        <div class="chat-composer">
+            <form id="chatForm">
+                <input id="messageInput" type="text" placeholder="Write a message..." autocomplete="off" maxlength="2000">
+                <button id="sendButton" type="submit" aria-label="Send message">➤</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

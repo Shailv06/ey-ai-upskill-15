@@ -21,7 +21,7 @@ langchain-community
 langgraph
 langsmith
 langflow[bundles]==1.11.6
-
+docx2txt
 
 nltk==3.9.2
 crewai
