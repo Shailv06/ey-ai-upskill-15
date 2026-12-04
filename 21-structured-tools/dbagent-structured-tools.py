@@ -88,7 +88,7 @@ def list_users() -> str:
 # f.close()
 
 
-f = open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\openai\api.key")
+f = open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\openai\api.key")
 openai_apikey = f.read().strip()
 f.close()
 
@@ -99,7 +99,8 @@ if __name__ == "__main__":
 
     # Groq via OpenAI-compatible API
     llm = ChatOpenAI(
-        #model="openai/gpt-oss-20b",
+        # model="openai/gpt-oss-20b",
+        model="gpt-4o-mini",
         openai_api_key=openai_apikey,
         #openai_api_base="https://router.huggingface.co/v1",
         temperature=0
@@ -171,7 +172,7 @@ OUTPUT FORMAT:
     # Invoke
     response = agent.invoke({
         "messages": [
-            {"role": "user", "content": "Add a user named Kishore with id ML809"}
+            {"role": "user", "content": "Add a user named Kishore Verma with id ML810"}
         ]
     })
 

@@ -136,9 +136,9 @@ def search_user_by_name(name: str) -> str:
 
 def get_llm(api_key):
     return ChatOpenAI(
-        model="openai/gpt-oss-20b",
+        model="gpt-4o-mini",
         openai_api_key=api_key,
-        openai_api_base="https://api.groq.com/openai/v1",
+        # openai_api_base="https://api.groq.com/openai/v1",
         temperature=0
     )
 
@@ -291,7 +291,7 @@ if __name__ == "__main__":
     setup_db()
     seed_data()
 
-    with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\groq\api.key") as f:
+    with open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\openai\api.key") as f:
         api_key = f.read().strip()
 
     llm = get_llm(api_key)
