@@ -114,9 +114,9 @@ TOOLS = {
 
 def get_llm(api_key):
     return ChatOpenAI(
-        model="openai/gpt-oss-20b",
+        model="gpt-4o-mini",
         openai_api_key=api_key,
-        openai_api_base="https://api.groq.com/openai/v1",
+        # openai_api_base="https://api.groq.com/openai/v1",
         temperature=0
     )
 
@@ -144,6 +144,9 @@ def create_planner_node(llm):
 
         prompt = f"""
 You are a planner.
+
+Available actions:
+{json.dumps(list(TOOLS.keys()))}
 
 If user asks for analytics, return:
 {{"mode": "parallel"}}
@@ -211,6 +214,8 @@ Answer ONLY: VALID or INVALID
 """
 
         response = llm.invoke(prompt)
+
+        print("[DEBUG] Validator response:", response.content)
         status = response.content.strip()
 
         if status not in ["VALID", "INVALID"]:
@@ -279,7 +284,7 @@ if __name__ == "__main__":
     setup_db()
     seed_data()
 
-    with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\groq\api.key") as f:
+    with open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\openai\api.key") as f:
         api_key = f.read().strip()
 
     llm = get_llm(api_key)

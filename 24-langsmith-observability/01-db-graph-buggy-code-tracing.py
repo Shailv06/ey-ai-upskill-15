@@ -24,11 +24,11 @@ from typing import TypedDict
 from langsmith import traceable
 import os
 
-path = r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\langsmith\api.key"
+path = r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\langsmith\api.key"
 with open(path) as f:
     langchain_api_key = f.read().strip()    
 
-os.environ["LANGCHAIN_PROJECT"] = "db-graph-buggy-code-tracing"
+os.environ["LANGCHAIN_PROJECT"] = "db-graph-buggy-code-tracing_new"
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
 os.environ["LANGCHAIN_API_KEY"] = langchain_api_key
 
@@ -247,9 +247,9 @@ def executor_node(state: AgentState):
     print("EXECUTOR RESULT:", result)
 
     # # -------------------------------------------
-    # if "ERROR" in result:
-    #     print("EXECUTOR ENCOUNTERED ERROR! Setting error status for validation")
-    #     return {**state, "result": result, "status": "TOOLERROR"}
+    if "ERROR" in result:
+        print("EXECUTOR ENCOUNTERED ERROR! Setting error status for validation")
+        return {**state, "result": result, "status": "TOOLERROR"}
     # # -------------------------------------------
 
     return {**state, "result": result}
@@ -291,12 +291,12 @@ def route(state: AgentState):
     if state["status"] == "VALID":
         return END
     # #-------------------------------------------------------
-    # elif state["status"] == "TOOLERROR":
-    #     print("ROUTER DETECTED TOOLERROR STATUS! Ending execution without retrying.")
-    #     return END
+    elif state["status"] == "TOOLERROR":
+        print("ROUTER DETECTED TOOLERROR STATUS! Ending execution without retrying.")
+        return END
     # #-------------------------------------------------------
     else:
-        # state["retries"] += 1
+        state["retries"] += 1
         print(f"ROUTER INCREMENTED RETRIES TO {state['retries']}")
         if state["retries"] >= state["__max_retries__"]:
             print("ROUTER DETECTED MAX RETRIES! Ending execution.")
@@ -305,8 +305,9 @@ def route(state: AgentState):
                 return "planner"
             else:
                 return END
-        return "planner"
+        # return "planner"
         ## -- Update -- ##
+        return {**state, "retries": state["retries"]}
 
 # ============================================================
 # GRAPH BUILDER
@@ -337,7 +338,7 @@ if __name__ == "__main__":
     setup_db()
     seed_data()
 
-    with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\groq\api.key") as f:
+    with open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\groq\api.key") as f:
         api_key = f.read().strip()
 
     llm = get_llm(api_key)
