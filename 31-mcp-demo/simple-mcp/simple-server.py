@@ -29,11 +29,7 @@ from fastmcp import FastMCP
 # CONFIGURATION
 # ==================================================
 
-FLOWISE_API_URL = (
-    "https://cloud.flowiseai.com/"
-    "api/v1/prediction/"
-    "034ff02d-e9e0-4003-937d-6c37ea84e157"
-)
+
 
 
 # ==================================================

@@ -7,8 +7,26 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 
 load_dotenv()
 
-with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-upskill-11\key-vault\openai\api.key") as f:
+with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-upskill-15\key-vault\openai\api.key") as f:
     openai_api_key = f.read().strip()
+
+
+# ----------------------------------------------------------------
+
+
+
+with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-upskill-15\key-vault\groq\api.key") as f:
+    api_key = f.read().strip()
+
+# llm = ChatOpenAI(
+#         model="openai/gpt-oss-20b",
+#         openai_api_key=api_key,
+#         openai_api_base="https://api.groq.com/openai/v1",
+#         temperature=0
+#     )
+
+# ----------------------------------------------------------------
+
 
 async def main():
 
@@ -28,11 +46,18 @@ async def main():
     for t in tools:
         print(t.name)
 
+    # llm = ChatOpenAI(
+    #     model="gpt-4.1",
+    #     api_key=openai_api_key,
+    #     temperature=0,
+    # )
+
     llm = ChatOpenAI(
-        model="gpt-4.1",
-        api_key=openai_api_key,
-        temperature=0,
-    )
+            model="openai/gpt-oss-20b",
+            openai_api_key=api_key,
+            openai_api_base="https://api.groq.com/openai/v1",
+            temperature=0.7
+        )
 
     agent = create_agent(
         model=llm,

@@ -28,9 +28,6 @@ mcp = FastMCP("Cyber Security MCP Server")
 # Configuration
 # ---------------------------------------------------------------------
 
-FLOWISE_CHATFLOW_URL = ""      # Example: http://localhost:3000/api/v1/prediction/<chatflow-id>
-FLOWISE_API_KEY = ""           # Optional
-
 with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-upskill-9\key-vault\nvd-database\api.key") as f:
     nvd_api_key = f.read().strip()
 NVD_API_KEY = nvd_api_key
@@ -49,10 +46,10 @@ def ask_cis_windows11(question: str) -> str:
     url = "http://localhost:7860/api/v2/workflows"
     headers = {
         "Content-Type": "application/json",
-        "x-api-key": "sk-qNz-70oQVfAE8wvyRadRAVpwVDbfBtxcj_ivZNHx_Ow",
+        "x-api-key": "sk-Vo5-aYA8VehrI7Gie1SC4Y8MJvzaEeeCIu1qHwPLcs4",
     }
     payload = {
-        "flow_id": "eef87fb7-0ffe-4987-9be8-2e17813b7eb0",
+        "flow_id": "93e96d7c-d22e-4882-8faf-c94fad8e4313",
         "input_value": question,
     }
 
