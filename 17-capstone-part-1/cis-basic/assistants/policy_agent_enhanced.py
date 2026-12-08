@@ -1,16 +1,18 @@
 from langchain_openai import ChatOpenAI
+from langchain_groq import ChatGroq
 from retrieval.retriever import get_retriever
 from utils.memory import Memory
 from utils.classifier import classify_query
 
 memory = Memory()
 
-keypath = r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\openai\api.key"
+keypath = r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\groq\api.key"
 with open(keypath) as f:
     api_key = f.read().strip()
 
 def build_assistant():
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=api_key)
+    # llm = ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=api_key)
+    llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0, api_key=api_key)
     retriever = get_retriever()
 
     def run(query):

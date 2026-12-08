@@ -27,10 +27,11 @@ payload = {
 }
 headers = {
     "Content-Type": "application/json",
-    "x-api-key": "sk-oa5AeGVmQhDEivvuVXvQSsbFS8aFCOnaVOT6dew53WE",
+    "x-api-key": "sk-UVy_T3W_DoBDO2p3VnbJk42C4outf1KFpZgxg0ugeCI",
 }
 
 response = requests.post(url, json=payload, headers=headers)
+print(response)
 response.raise_for_status()
 result = response.json()
 
