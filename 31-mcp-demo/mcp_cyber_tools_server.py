@@ -28,7 +28,10 @@ mcp = FastMCP("Cyber Security MCP Server")
 # Configuration
 # ---------------------------------------------------------------------
 
-with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-upskill-9\key-vault\nvd-database\api.key") as f:
+FLOWISE_CHATFLOW_URL = ""      # Example: http://localhost:3000/api/v1/prediction/<chatflow-id>
+FLOWISE_API_KEY = ""           # Optional
+
+with open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\nvd\api.key") as f:
     nvd_api_key = f.read().strip()
 NVD_API_KEY = nvd_api_key
 
@@ -46,15 +49,22 @@ def ask_cis_windows11(question: str) -> str:
     url = "http://localhost:7860/api/v2/workflows"
     headers = {
         "Content-Type": "application/json",
-        "x-api-key": "sk-Vo5-aYA8VehrI7Gie1SC4Y8MJvzaEeeCIu1qHwPLcs4",
+        "x-api-key": "sk-qR-sICo_-5ilH4PC1gCdezm_nsjn952dmkHBfcrFWAg",
     }
     payload = {
-        "flow_id": "93e96d7c-d22e-4882-8faf-c94fad8e4313",
+        "flow_id": "af70811b-73b3-452a-b6f2-39031e6a78d9",
         "input_value": question,
     }
 
+    # API_URL = "http://127.0.0.1:8000"
+
     try:
         response = requests.post(url, json=payload, headers=headers, timeout=30)
+        # response = requests.post(
+        #         f"{API_URL}/ask",
+        #         json={"query": str},
+        #         timeout=120,
+        #     )
         response.raise_for_status()
         result = response.json()
 

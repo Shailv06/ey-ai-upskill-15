@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf6ff">
+    <title>CyberShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="sky-grid" aria-hidden="true"></div>
+    <div class="cloud cloud-one" aria-hidden="true"></div>
+    <div class="cloud cloud-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+        <nav class="topbar">
+            <a class="brand" href="#" aria-label="CyberShield AI home">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2l7 3v5c0 5.1-3 8.8-7 10-4-1.2-7-4.9-7-10V5l7-3z"/>
+                        <path d="M12 7v5M12 16h.01"/>
+                    </svg>
+                </span>
+                <span>CyberShield <b>AI</b></span>
+            </a>
+            <div class="status"><i></i> Security assistant online</div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> Agentic security intelligence</p>
+                <h1>Clarity in every<br><em>threat landscape.</em></h1>
+                <p class="intro">
+                    Analyze security guidance, hardening requirements, and emerging
+                    vulnerabilities with one intelligent cyber companion.
+                </p>
+                <button class="primary-button" id="openChatHero" type="button">
+                    Start security chat
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+            </div>
+
+            <div class="security-visual" aria-label="Animated cyber security visualization">
+                <div class="orbit orbit-a"></div>
+                <div class="orbit orbit-b"></div>
+                <div class="orbit orbit-c"></div>
+                <div class="radar-sweep"></div>
+                <div class="shield-core">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2l7 3v5c0 5.1-3 8.8-7 10-4-1.2-7-4.9-7-10V5l7-3z"/>
+                        <path d="M8.5 12l2.2 2.2 4.8-5"/>
+                    </svg>
+                </div>
+                <span class="signal signal-a"></span>
+                <span class="signal signal-b"></span>
+                <span class="signal signal-c"></span>
+                <div class="metric-card metric-one"><i></i><span>Live monitoring</span></div>
+                <div class="metric-card metric-two"><b>RAG</b><span>CIS guidance</span></div>
+                <div class="metric-card metric-three"><b>CVE</b><span>Threat lookup</span></div>
+            </div>
+        </section>
+
+        <section class="capabilities" aria-label="Assistant capabilities">
+            <article><span>01</span><div><strong>CIS hardening</strong><small>Benchmarks and controls</small></div></article>
+            <article><span>02</span><div><strong>CVE intelligence</strong><small>Recent vulnerability context</small></div></article>
+            <article><span>03</span><div><strong>Validation</strong><small>Safe implementation checks</small></div></article>
+        </section>
+    </main>
+
+    <button class="chat-bubble" id="chatBubble" type="button" aria-label="Open chat" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11.5a8 8 0 01-8 8H7l-4 2 1.3-4A8 8 0 1120 11.5z"/>
+            <path d="M8 12h8M8 15h5"/>
+        </svg>
+        <span class="bubble-status"></span>
+    </button>
+
+    <section class="chat-window" id="chatWindow" aria-label="Chat window" aria-hidden="true">
+        <header class="chat-header">
+            <div class="assistant-profile">
+                <div class="avatar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2l7 3v5c0 5.1-3 8.8-7 10-4-1.2-7-4.9-7-10V5l7-3z"/>
+                        <path d="M8.5 12l2.2 2.2 4.8-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <strong>CyberShield AI</strong>
+                    <span><i></i> <b id="agentStatus">Cyber assistant online</b></span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-button" id="resetChat" type="button" title="Reset conversation" aria-label="Reset conversation">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 15A7 7 0 0018 17M18.5 9A7 7 0 006 7"/></svg>
+                </button>
+                <button class="icon-button" id="closeChat" type="button" title="Close chat" aria-label="Close chat">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="message assistant-message">
+                <div class="message-avatar">C</div>
+                <div class="message-content">
+                    Hello. I can help with CIS hardening guidance or recent CVE intelligence.
+                    What system would you like to protect?
+                </div>
+            </div>
+        </div>
+
+        <div class="suggestions" id="suggestions">
+            <button type="button" data-message="How do I harden Windows SMB against ransomware?">Harden SMB</button>
+            <button type="button" data-message="Show latest CVEs for OpenSSL">OpenSSL CVEs</button>
+            <button type="button" data-message="How should I configure Windows Firewall?">Firewall policy</button>
+        </div>
+
+        <div class="chat-composer">
+            <form id="chatForm">
+                <input id="messageInput" type="text" placeholder="Ask about security..." autocomplete="off" maxlength="2000" required>
+                <button id="sendButton" type="submit" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l17-8-8 18-2-8-7-2z"/></svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

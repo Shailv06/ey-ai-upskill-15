@@ -20,7 +20,7 @@ mcp = FastMCP("Cyber Security MCP Server")
 # ---------------------------------------------------------------------
 
 try:
-    with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-upskill-9\key-vault\nvd-database\api.key") as f:
+    with open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\nvd\api.key") as f:
         NVD_API_KEY = f.read().strip()
 except FileNotFoundError:
     NVD_API_KEY = ""  # Fallback if key file isn't found
@@ -39,10 +39,10 @@ def ask_cis_windows11(question: str) -> str:
     url = "http://localhost:7860/api/v2/workflows"
     headers = {
         "Content-Type": "application/json",
-        "x-api-key": "sk-Vo5-aYA8VehrI7Gie1SC4Y8MJvzaEeeCIu1qHwPLcs4",
+        "x-api-key": "sk-qR-sICo_-5ilH4PC1gCdezm_nsjn952dmkHBfcrFWAg",
     }
     payload = {
-        "flow_id": "93e96d7c-d22e-4882-8faf-c94fad8e4313",
+        "flow_id": "af70811b-73b3-452a-b6f2-39031e6a78d9",
         "input_value": question,
     }
 

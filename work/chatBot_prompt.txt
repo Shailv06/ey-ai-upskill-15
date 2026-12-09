@@ -1,0 +1,9 @@
+Re-factor the code to build a web application enabled with chatbot. Consider the following specifications:
+Use flask for the backend
+Use a single page for the front end (index.html)
+Use a modern theme
+Preference color palette - beige-white-golden-brown
+Add animated objects where ever appropriate
+Chatbot should appear as a pop-up when a bubble is clicked
+Option for reset should be available with in the windows
+

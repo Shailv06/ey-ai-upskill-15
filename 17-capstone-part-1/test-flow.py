@@ -4,12 +4,12 @@ import requests
 
 url = "http://localhost:7860/api/v2/workflows"
 payload = {
-    "flow_id": "c42c5361-a87a-4746-80aa-18910a8815e4",
-    "input_value": "windows password policy!"
+    "flow_id": "af70811b-73b3-452a-b6f2-39031e6a78d9",
+    "input_value": "How do I harden Windows SMB against ransomware?"
 }
 headers = {
     "Content-Type": "application/json",
-    "x-api-key": "sk-qNz-70oQVfAE8wvyRadRAVpwVDbfBtxcj_ivZNHx_Ow",
+    "x-api-key": "sk-F_PqWUqO6elhCfIOXJdgBO5WD0cwBAIkUv3Gb8YOuU0",
 }
 
 response = requests.post(url, json=payload, headers=headers)

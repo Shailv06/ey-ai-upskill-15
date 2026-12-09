@@ -302,7 +302,7 @@ if __name__ == "__main__":
     setup_db()
     seed_data()
 
-    with open(r"E:\Lenovo Ideapad 330\company-material\digital-workforce-transformation\ai-ey-upskill-13\key-vault\groq\api.key") as f:
+    with open(r"C:\Users\user\Desktop\Shailendra-AI\shared\ey-ai-upskill-15\work\key_vault\groq\api.key") as f:
         api_key = f.read().strip()
 
     llm = get_llm(api_key)
