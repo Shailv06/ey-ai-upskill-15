@@ -57,22 +57,55 @@ def _get_final(result):
     return result.get("messages", result)
 
 
-async def run_regression_tests(app, log_file="regression_results.txt",
+def _escape_markdown(value):
+    """Escape Markdown table and inline-formatting characters."""
+    text = str(value).replace("\r\n", "\n").replace("\r", "\n")
+    return (
+        text.replace("\\", "\\\\")
+        .replace("|", "\\|")
+        .replace("*", "\\*")
+        .replace("_", "\\_")
+        .replace("`", "\\`")
+    )
+
+
+def _markdown_block(value):
+    """Format a response safely inside a fenced Markdown block."""
+    text = _readable(value).strip()
+    fence = "```"
+    while fence in text:
+        fence += "`"
+    return f"{fence}text\n{text}\n{fence}"
+
+
+async def run_regression_tests(app, log_file=None,
                                test_cases=None, stop_on_error=False):
-    """Run test queries sequentially and write a Notepad-friendly UTF-8 log."""
+    """Run test queries sequentially and write a Markdown report."""
     cases = TEST_CASES if test_cases is None else test_cases
-    path = Path(log_file)
+    path = (
+        Path(__file__).resolve().with_name("test-report.md")
+        if log_file is None
+        else Path(log_file)
+    )
+    if path.suffix.lower() != ".md":
+        path = path.with_suffix(".md")
     path.parent.mkdir(parents=True, exist_ok=True)
     outcomes = []
     run_start = datetime.now().astimezone()
 
-    with path.open("w", encoding="utf-8-sig", newline="\n") as log:
-        log.write("=" * 90 + "\n")
-        log.write(f"RUN STARTED: {run_start.isoformat(timespec='seconds')}\n")
-        log.write(f"TOTAL TESTS: {len(cases)}\n")
+    with path.open("w", encoding="utf-8", newline="\n") as report:
+        report.write("# Cyber Workflow Regression Report\n\n")
+        report.write("## Run Details\n\n")
+        report.write("| Setting | Value |\n")
+        report.write("|---|---|\n")
+        report.write(
+            f"| Run started | "
+            f"`{run_start.isoformat(timespec='seconds')}` |\n"
+        )
+        report.write(f"| Total tests | {len(cases)} |\n")
+        report.write("| Report format | Markdown (`.md`) |\n\n")
 
         for index, case in enumerate(cases, 1):
-            started = datetime.now().astimezone()
             timer = time.perf_counter()
             print(f"[{index}/{len(cases)}] TC{case['id']:02d}: {case['query']}")
             try:
@@ -98,18 +131,30 @@ async def run_regression_tests(app, log_file="regression_results.txt",
             }
             outcomes.append(record)
 
-            log.write("\n" + "-" * 90 + "\n")
-            log.write(f"TC{case['id']:02d} | {status} | {duration:.2f} seconds\n")
-            log.write(f"QUERY: {case['query']}\n")
-            log.write(f"EXPECTED: use_rag={case['use_rag']}, use_cve={case['use_cve']}\n")
-            log.write(f"EXPECTED WORKFLOW: {case['workflow']}\n")
+            badge = "PASSED" if status == "SUCCESS" else "FAILED"
+            report.write(f"\n## TC{case['id']:02d} - {badge}\n\n")
+            report.write("| Setting | Value |\n")
+            report.write("|---|---|\n")
+            report.write(f"| Duration | {duration:.2f} seconds |\n")
+            report.write(f"| Query | {_escape_markdown(case['query'])} |\n")
+            report.write(
+                f"| Expected route | use_rag={case['use_rag']}, "
+                f"use_cve={case['use_cve']} |\n"
+            )
+            report.write(
+                f"| Expected workflow | "
+                f"{_escape_markdown(case['workflow'])} |\n"
+            )
             if planner_data:
-                log.write("PLANNER DATA RETURNED:\n" + _readable(planner_data) + "\n")
+                report.write("\n### Planner Data Returned\n\n")
+                report.write(_markdown_block(planner_data) + "\n")
             if status == "SUCCESS":
-                log.write("\nFINAL RESPONSE:\n" + _readable(final) + "\n")
+                report.write("\n### Final Response\n\n")
+                report.write(_markdown_block(final) + "\n")
             else:
-                log.write("\nERROR:\n" + error + "\n")
-            log.flush()
+                report.write("\n### Error\n\n")
+                report.write(_markdown_block(error) + "\n")
+            report.flush()
 
             print(f"TC{case['id']:02d}: {status} ({duration:.2f}s)")
             if status == "SUCCESS":
@@ -123,16 +168,25 @@ async def run_regression_tests(app, log_file="regression_results.txt",
         passed = sum(item["status"] == "SUCCESS" for item in outcomes)
         failed = len(outcomes) - passed
         total_seconds = round(sum(item["duration_seconds"] for item in outcomes), 2)
-        log.write("\n" + "=" * 90 + "\nSUMMARY\n")
-        log.write(f"Passed: {passed} | Failed: {failed} | Executed: {len(outcomes)}/{len(cases)}\n")
-        log.write(f"Total duration: {total_seconds} seconds\n")
-        log.write(f"RUN FINISHED: {datetime.now().astimezone().isoformat(timespec='seconds')}\n")
+        report.write("\n## Summary\n\n")
+        report.write("| Metric | Result |\n")
+        report.write("|---|---:|\n")
+        report.write(f"| Passed | {passed} |\n")
+        report.write(f"| Failed | {failed} |\n")
+        report.write(f"| Executed | {len(outcomes)} / {len(cases)} |\n")
+        report.write(f"| Total duration | {total_seconds} seconds |\n")
+        report.write(
+            f"| Run finished | "
+            f"{datetime.now().astimezone().isoformat(timespec='seconds')} |\n"
+        )
 
     summary = {
         "total": len(outcomes), "passed": passed, "failed": failed,
-        "duration_seconds": total_seconds, "log_file": str(path.resolve()),
+        "duration_seconds": total_seconds,
+        "log_file": str(path.resolve()),
+        "report_file": str(path.resolve()),
         "results": outcomes,
     }
     print(f"\nSUMMARY: {passed} passed, {failed} failed, {len(outcomes)}/{len(cases)} executed")
-    print(f"LOG: {path.resolve()}")
+    print(f"REPORT: {path.resolve()}")
     return summary
